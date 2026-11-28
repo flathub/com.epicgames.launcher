@@ -58,6 +58,31 @@
     </screenshots>
 
     <releases>
+        <release version="0.123.0" date="2026-11-25">
+            <description>
+                <p>Tag filter suggestions will now appear as you search the Library.</p>
+                <p>Adding a Fab asset to a project could have appeared to hang at 100% on hard disk drives.</p>
+                <p>Games could have failed to launch when the account service could not be reached.</p>
+            </description>
+        </release>
+        <release version="0.122.0" date="2026-11-24">
+            <description>
+                <p>A link to the Fab refund policy is now available in the Epic Games menu.</p>
+                <p>Linux: The launcher will now create desktop shortcuts for installed games.</p>
+                <p>The Tools list in the Unreal Engine section is now split into two sortable tables.</p>
+                <p>A link to a launcher page used to be lost if the launcher restarted before you finished signing in.</p>
+                <p>Clicking the Open button repeatedly on an Unreal Engine project could have started more than one editor.</p>
+                <p>Games that require elevated permissions sometimes did not start from the launcher.</p>
+            </description>
+        </release>
+        <release version="0.121.0" date="2026-11-23">
+            <description>
+                <p>The empty Projects tab in Unreal Engine will now show Get started cards.</p>
+                <p>When a game has a paused update, a newer update for that game will now take over from it.</p>
+                <p>A download that was actively running was sometimes shown as Queued.</p>
+                <p>Some downloads failed to resume after the launcher was closed normally.</p>
+            </description>
+        </release>
         <release version="0.120.0" date="2026-11-20">
             <description>
                 <p>A downloaded launcher update will now install when your computer is idle.</p>
