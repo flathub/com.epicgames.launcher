@@ -66,8 +66,8 @@ modules:
 
     sources:
       - type: file
-        url: https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.123.0%2Bgee1223b/Linux/EpicGamesLauncher-x86_64.deb?launcherfilename=EpicGamesLauncher-x86_64.deb
-        sha256: 1f786394caf8c2f694e781f71ff34b17bc7e9f9de78e510362cb536a006c8307
+        url: https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.128.0%2Bg2056f81/Linux/EpicGamesLauncher-x86_64.deb?launcherfilename=EpicGamesLauncher-x86_64.deb
+        sha256: 9761c746f92c5d0b6c62cbc57d87108827c11fdcb67f16ee37e488fd802c13d1
         dest-filename: EpicGamesLauncher-x86_64.deb
         x-checker-data:
           type: rotating-url
