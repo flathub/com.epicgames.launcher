@@ -3,6 +3,8 @@ id: com.epicgames.launcher
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
+# a wrapper (epic-games-launcher.sh, see the umu module) that runs Windows
+# games through umu, then the launcher itself (/app/bin/egl-bin)
 command: EpicGamesLauncher
 
 add-extensions:
@@ -59,23 +61,6 @@ finish-args:
 modules:
   - shared-modules/libappindicator/libappindicator-gtk3-12.10.json
 
-  - name: umu-launcher
-    buildsystem: simple
-
-    sources:
-      - type: file
-        url: https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/umu-launcher-1.4.4-zipapp.tar
-        sha256: eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851
-        x-checker-data:
-          type: github
-          repo: Open-Wine-Components/umu-launcher
-          tag-pattern: ^([0-9.]+)$
-          asset-name: umu-launcher-${version}-zipapp.tar
-
-    build-commands:
-      - tar --extract --file umu-launcher-1.4.4-zipapp.tar
-      - install -Dm755 umu/umu-run /app/bin/umu-run
-
   - name: EpicGamesLauncher
     buildsystem: simple
 
@@ -102,7 +87,8 @@ modules:
       - ar -x EpicGamesLauncher-x86_64.deb --output deb-extract
       - tar --extract --file deb-extract/data.tar.gz --directory deb-extract
 
-      - install -Dm755 deb-extract/usr/bin/EpicGamesLauncher /app/bin/EpicGamesLauncher
+      # /app/bin/EpicGamesLauncher is the umu wrapper (module umu)
+      - install -Dm755 deb-extract/usr/bin/EpicGamesLauncher /app/bin/egl-bin
 
       - mkdir -p /app/lib/epic-games-launcher
       - cp -r deb-extract/usr/lib/epic-games-launcher/. /app/lib/epic-games-launcher
@@ -121,3 +107,58 @@ modules:
       - install -Dm644 deb-extract/usr/share/icons/hicolor/256x256@2/apps/EpicGamesLauncher.png
         /app/share/icons/hicolor/256x256@2/apps/com.epicgames.launcher.png
       - install -Dm644 com.epicgames.launcher.metainfo.xml /app/share/metainfo/com.epicgames.launcher.metainfo.xml
+
+  # Runs the launcher's Windows games through umu-run with UMU-Proton instead
+  # of its pinned GE-Proton: GAMEID=umu-<Epic app id>, STORE=egs, the game's
+  # existing prefix. The launcher calls <runtime>/proton for every game;
+  # umu-proton-hook puts umu-proton-shim in its place, and a stub runtime
+  # where the launcher would download its GE-Proton. The scripts are the
+  # egl-umu Fedora RPM's (rpm/ in the egl-umu repository); the wrapper,
+  # epic-games-launcher.sh, is this package's own.
+  - name: umu
+    buildsystem: simple
+
+    sources:
+      - type: file
+        url: https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/umu-launcher-1.4.4-zipapp.tar
+        sha256: eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851
+        x-checker-data:
+          type: github
+          repo: Open-Wine-Components/umu-launcher
+          tag-pattern: ^([0-9.]+)$
+          asset-name: umu-launcher-${version}-zipapp.tar
+      - type: git
+        url: https://github.com/Open-Wine-Components/egl-umu.git
+        commit: 98a8fba298911915b7e98cb45018c41d1836603e
+        dest: egl-umu
+      - type: file
+        path: epic-games-launcher.sh
+
+    build-commands:
+      - set -e
+      # Proton build umu uses unless EGL_PROTON_PIN or PROTONPATH say
+      # otherwise, downloaded when missing: the RPM's default
+      - sed -n 's/^%global protonpin[[:space:]]*//p' egl-umu/rpm/epic-games-launcher.spec
+        > default-pin
+      - grep -qE '^(UMU-Proton-|GE-Proton)[0-9A-Za-z.-]+$' default-pin
+
+      # the umu-launcher zipapp; the hook installs it for each user
+      - mkdir zipapp
+      - tar --extract --file umu-launcher-*-zipapp.tar --directory zipapp
+      - install -Dm755 zipapp/umu/umu-run /app/share/epic-games-launcher/zipapp/umu-run
+      - ln -s umu-run /app/share/epic-games-launcher/zipapp/umu_run.py
+
+      - for f in umu-proton-shim umu-proton-hook umu-proton-fetch; do install -Dm755
+        egl-umu/rpm/$f /app/libexec/epic-games-launcher/$f; done
+      - install -Dm755 epic-games-launcher.sh /app/bin/EpicGamesLauncher
+      - sed -i -e 's|/usr/libexec/epic-games-launcher|/app/libexec/epic-games-launcher|g'
+        -e 's|/usr/share/epic-games-launcher|/app/share/epic-games-launcher|g' -e "s|@EGL_DEFAULT_PIN@|$(cat
+        default-pin)|g" /app/libexec/epic-games-launcher/* /app/bin/EpicGamesLauncher
+      - '! grep -rn "@EGL_DEFAULT_PIN@\|/usr/libexec\|/usr/share/epic" /app/libexec/epic-games-launcher
+        /app/bin/EpicGamesLauncher'
+
+      # the GE-Proton build the launcher falls back to; the hook puts a stub
+      # runtime of that name in place so the launcher does not download it
+      - grep -aoE -m1 'proton-ge-custom/releases/download/GE-Proton[0-9A-Za-z.-]+/'
+        /app/bin/egl-bin | head -n1 | cut -d/ -f4 > /app/share/epic-games-launcher/proton-runtime-pin
+      - grep -qE '^GE-Proton[0-9]' /app/share/epic-games-launcher/proton-runtime-pin
