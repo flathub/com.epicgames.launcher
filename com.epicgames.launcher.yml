@@ -85,7 +85,7 @@ modules:
 
       - mkdir deb-extract
       - ar -x EpicGamesLauncher-x86_64.deb --output deb-extract
-      - tar --extract --file deb-extract/data.tar.gz --directory deb-extract
+      - tar --extract --file deb-extract/data.tar.xz --directory deb-extract
 
       # /app/bin/EpicGamesLauncher is the umu wrapper (module umu)
       - install -Dm755 deb-extract/usr/bin/EpicGamesLauncher /app/bin/egl-bin
