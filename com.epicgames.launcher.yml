@@ -85,7 +85,7 @@ modules:
 
       - mkdir deb-extract
       - ar -x EpicGamesLauncher-x86_64.deb --output deb-extract
-      - tar --extract --file deb-extract/data.tar.gz --directory deb-extract
+      - tar --extract --file deb-extract/data.tar.xz --directory deb-extract
 
       # /app/bin/EpicGamesLauncher is the umu wrapper (module umu)
       - install -Dm755 deb-extract/usr/bin/EpicGamesLauncher /app/bin/egl-bin
@@ -100,12 +100,15 @@ modules:
       - install -Dm644 deb-extract/usr/share/applications/epic-games-launcher.desktop
         /app/share/applications/com.epicgames.launcher.desktop
 
-      - install -Dm644 deb-extract/usr/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png
-        /app/share/icons/hicolor/128x128/apps/com.epicgames.launcher.png
-      - install -Dm644 deb-extract/usr/share/icons/hicolor/32x32/apps/EpicGamesLauncher.png
-        /app/share/icons/hicolor/32x32/apps/com.epicgames.launcher.png
-      - install -Dm644 deb-extract/usr/share/icons/hicolor/256x256@2/apps/EpicGamesLauncher.png
-        /app/share/icons/hicolor/256x256@2/apps/com.epicgames.launcher.png
+      - |
+        for dir in deb-extract/usr/share/icons/hicolor/*
+        do 
+          if [ -f "$dir/apps/EpicGamesLauncher.png" ]
+          then
+            install -Dm644 "$dir/apps/EpicGamesLauncher.png" "/app/share/icons/hicolor/${dir##*/}/apps/com.epicgames.launcher.png"
+          fi
+        done
+
       - install -Dm644 com.epicgames.launcher.metainfo.xml /app/share/metainfo/com.epicgames.launcher.metainfo.xml
 
   # Runs the launcher's Windows games through umu-run with UMU-Proton instead
