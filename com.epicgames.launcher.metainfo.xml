@@ -58,6 +58,46 @@
     </screenshots>
 
     <releases>
+        <release version="0.129.0" date="2026-12-04">
+            <description>
+                <p>Linux: GE-Proton 11 is now supported, and the launcher will now use version GE-Proton11-14.</p>
+            </description>
+        </release>
+        <release version="0.128.0" date="2026-12-04">
+            <description>
+                <p>Checkout pop-up windows on macOS sometimes stayed open after the checkout page tried to close them.</p>
+                <p>Linux: Clicking a notification failed to restore the launcher when it was minimized.</p>
+                <p>Linux: Opening the launcher from the tray menu sometimes failed to bring its window to the front.</p>
+                <p>Updating a game could have failed in some cases when its existing installation information could not be read.</p>
+            </description>
+        </release>
+        <release version="0.126.0" date="2026-12-02">
+            <description>
+                <p>Downloads now pause while your launcher’s drive is full.</p>
+                <p>Verifying a launchable add-on will now also check the main game's files.</p>
+                <p>When sign-in isn't possible as a game launches, the launcher will now offer 'Play offline' instead of launching the game unauthenticated.</p>
+                <p>The launcher sometimes didn’t finish closing after you chose to quit.</p>
+            </description>
+        </release>
+        <release version="0.125.0" date="2026-12-01">
+            <description>
+                <p>The Social Panel can now be undocked into a separate window.</p>
+                <p>When several notifications are waiting, the extra ones will now be grouped into a summary.</p>
+                <p>A game was sometimes launched more than once at the same time.</p>
+                <p>The launcher sometimes reported a Library outage when your computer was offline.</p>
+            </description>
+        </release>
+        <release version="0.124.0" date="2026-11-30">
+            <description>
+                <p>A missing Unreal Engine version can now be installed directly from the project that needs it.</p>
+                <p>An interrupted launcher update download will now resume instead of starting over.</p>
+                <p>If a game's required package fails to install, the launcher will now offer 'Try Again' or 'Launch Anyway'.</p>
+                <p>A Store or Fab tab sometimes stayed stuck on an error page instead of retrying.</p>
+                <p>Linux: The launcher would crash at startup with Error 71 on some systems using Wayland.</p>
+                <p>The launcher showed "Failed to install" instead of the reason when the operating system refused to run a game.</p>
+                <p>Fixed issue with some library tiles missing</p>
+            </description>
+        </release>
         <release version="0.123.0" date="2026-11-25">
             <description>
                 <p>Tag filter suggestions will now appear as you search the Library.</p>
