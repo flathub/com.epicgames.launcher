@@ -58,6 +58,49 @@
     </screenshots>
 
     <releases>
+        <release version="0.134.0" date="2026-12-11">
+            <description>
+                <p>A 'Copy details' button is now available on the installer error screen.</p>
+                <p>Slow cloud save downloads will now continue in the background.</p>
+                <p>You can now add apps to the Library from Settings and remove them from the Library.</p>
+                <p>Updates that were stopped by a temporary failure or a logoff failed to run again afterward.</p>
+                <p>Your own files could have been removed when you uninstalled an Unreal Engine version.</p>
+            </description>
+        </release>
+        <release version="0.133.0" date="2026-12-10">
+            <description>
+                <p>Unreal Engine 5.9 is now presented as a release version in the launcher.</p>
+                <p>Unreal Engine projects now appear in the same order as in the editor, and projects without a thumbnail get a new placeholder image.</p>
+                <p>Cloud saves used to prompt the player before downloading into an empty save folder.</p>
+                <p>Auto-update could have been disabled for a game after a temporary download failure.</p>
+                <p>The Social Panel sometimes failed to update when your network connection was unstable.</p>
+            </description>
+        </release>
+        <release version="0.132.0" date="2026-12-09">
+            <description>
+                <p>New installs of Unreal Engine now include project templates by default, unless the build sets its own default components.</p>
+                <p>When files in use prevent a Fab asset from being added to a project, the launcher will now say so.</p>
+                <p>Cards could have overlapped in the Fab 'Add to project' grid on some systems.</p>
+                <p>Migrated games sometimes showed an incorrect last-updated date in the Library.</p>
+                <p>On Windows, a slow sign-in could have left the Social Panel blank for the rest of the session.</p>
+            </description>
+        </release>
+        <release version="0.131.0" date="2026-12-08">
+            <description>
+                <p>Linux: When you uninstall a game, you will now be offered the option to delete its Proton prefix.</p>
+                <p>A nearly finished download could have failed to resume when free disk space was under 200 MB.</p>
+                <p>Notifications about failures caused by a locked file were missing the 'Retry' option.</p>
+                <p>Download settings brought over from the legacy Epic Games launcher, such as automatic updates off, needed a restart to apply.</p>
+            </description>
+        </release>
+        <release version="0.130.0" date="2026-12-07">
+            <description>
+                <p>Installing a game will now ask only for free disk space equal to the game's size, without extra headroom.</p>
+                <p>Offline launch dialogs can now remember your choice for each game, which you can reset in the game's Manage dialog.</p>
+                <p>A maximized launcher window could have appeared cropped after a background update.</p>
+                <p>In the Library, the free-space check shown before moving an installed folder did not count the .egstore folder.</p>
+            </description>
+        </release>
         <release version="0.129.0" date="2026-12-04">
             <description>
                 <p>Linux: GE-Proton 11 is now supported, and the launcher will now use version GE-Proton11-14.</p>
