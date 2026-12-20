@@ -58,6 +58,47 @@
     </screenshots>
 
     <releases>
+        <release version="0.139.0" date="2026-12-18">
+            <description>
+                <p>You can now refresh your Library manually with 'Refresh library'.</p>
+                <p>Windows: Games you install will now get an entry in the Start Menu.</p>
+                <p>If a server error or an outage blocks a download, the launcher will now say so.</p>
+                <p>Windows: Proxy settings are now available in Settings.</p>
+                <p>Notifications with an action button will now stay on screen for 10 seconds.</p>
+                <p>Notification toasts could have taken focus away from a game you were playing.</p>
+                <p>Signing out could have hung in some cases.</p>
+                <p>The disk space check for one-click installs did not include engine plugins.</p>
+                <p>Opening a Fortnite link could trigger repeated launch attempts during a pending install or update.</p>
+                <p>Installed games owned by another Epic account were not shown in the Library.</p>
+                <p>Repairing a game did not show progress while it checked local data.</p>
+            </description>
+        </release>
+        <release version="0.137.0" date="2026-12-16">
+            <description>
+                <p>The install dialog now shows the available disk space, in order to help you manage your device's storage.</p>
+                <p>In the download queue, you can now scroll with the mouse wheel while dragging an item.</p>
+                <p>The Develop tab now lists older Twinmotion editions that you own, instead of showing them only in the Library tab.</p>
+                <p>Loading placeholders and overlays in the Library could have remained on screen if a refresh failed.</p>
+                <p>Recently completed downloads were not listed in the right order (newest item was shown in last position).</p>
+            </description>
+        </release>
+        <release version="0.136.1" date="2026-12-15">
+            <description>
+                <p>Downloads now show when they're retrying, and report a failure sooner if part of a download keeps failing.</p>
+                <p>The 'What's New' overlay will no longer appear automatically. You can still find it in the settings menu, in the 'About' section or by clicking the version number.</p>
+                <p>macOS: A second copy of the launcher could have been opened while one was already running.</p>
+                <p>The undocked Social window could have appeared while the launcher was minimized to the system tray.</p>
+            </description>
+        </release>
+        <release version="0.135.0" date="2026-12-14">
+            <description>
+                <p>An item being uninstalled now shows 'Uninstalling', with other actions for that item unavailable until it finishes.</p>
+                <p>Each installed release of an Unreal Engine tool now appears as its own entry.</p>
+                <p>Cloud save downloads running in the background now show their progress.</p>
+                <p>An add-on was sometimes left on an older version when its main game updated.</p>
+                <p>Uninstalling Unreal Engine could have left it partly removed when another program was using its folder.</p>
+            </description>
+        </release>
         <release version="0.134.0" date="2026-12-11">
             <description>
                 <p>A 'Copy details' button is now available on the installer error screen.</p>
